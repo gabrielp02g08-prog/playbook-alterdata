@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playbook de Prospecção PAP | Alterdata</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Corporate Calm -->
+    <!-- Application Structure Plan: A single-page application with a tab-based navigation. This structure was chosen over a linear document to provide salespeople with quick, non-linear access to specific scripts and principles. Users can instantly jump to a segment playbook (e.g., "Mercado") or a generic theme (e.g., "Financeiro") without scrolling, making it a highly efficient field tool for on-the-go reference. The core interaction is clicking tabs to dynamically display the relevant content block. -->
+    <!-- Visualization & Content Choices: The source report is entirely text-based, so the primary goal is clarity and navigability. Information is structured into cards and sections using semantic HTML. The main interactive element is the tab navigation system, powered by JavaScript, which controls the visibility of content blocks. This method supports the application's purpose as a quick-reference tool. No charts, SVG, or Mermaid are necessary or used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .tab-active {
+            background-color: #00529b;
+            color: #ffffff;
+            border-color: #00529b;
+        }
+        .tab-inactive {
+            background-color: #ffffff;
+            color: #495057;
+            border-color: #dee2e6;
+        }
+        .playbook-tab-active {
+            background-color: #e9ecef;
+            color: #00529b;
+            font-weight: 600;
+        }
+        .playbook-tab-inactive {
+            background-color: #ffffff;
+            color: #495057;
+        }
+        .content-card {
+            background-color: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900">Playbook de Prospecção PAP</h1>
+            <p class="text-lg text-gray-600 mt-2">O Método Consultivo para Varejo | ALTERDATA SOFTWARE</p>
+        </header>
+
+        <nav class="mb-8">
+            <ul class="flex flex-wrap justify-center gap-2 md:gap-4">
+                <li><button data-tab="principios" class="main-tab tab-active text-sm md:text-base font-medium py-2 px-4 rounded-full border transition-colors duration-300">🧠 Princípios</button></li>
+                <li><button data-tab="abordagem" class="main-tab tab-inactive text-sm md:text-base font-medium py-2 px-4 rounded-full border transition-colors duration-300">🚀 A Abordagem</button></li>
+                <li><button data-tab="segmentos" class="main-tab tab-inactive text-sm md:text-base font-medium py-2 px-4 rounded-full border transition-colors duration-300">📚 Playbooks</button></li>
+                <li><button data-tab="objecoes" class="main-tab tab-inactive text-sm md:text-base font-medium py-2 px-4 rounded-full border transition-colors duration-300">🛡️ Objeções</button></li>
+            </ul>
+        </nav>
+
+        <main id="content-container">
+
+            <section id="principios" class="main-content fade-in">
+                <div class="content-card p-6 md:p-8">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">Você Não é um Vendedor, Você é um Especialista</h2>
+                    <p class="mb-4 text-gray-700">Antes de qualquer script, precisamos alinhar nossa mentalidade. O sucesso da prospecção PAP depende 100% da sua postura. O prospect ativa um "escudo anti-vendedor" em segundos. Nossa missão é nunca ativar esse escudo.</p>
+                    <div class="bg-blue-50 border-l-4 border-blue-500 text-blue-800 p-4 rounded-r-lg my-6">
+                        <p class="font-bold">Seu objetivo em campo não é vender o sistema. Seu objetivo é vender a REUNIÃO.</p>
+                    </div>
+                    <p class="mb-6 text-gray-700">Abandone a identidade de "vendedor" e adote a de **"Especialista em Gestão de Varejo"**.</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-100">
+                                    <th class="p-3 font-semibold text-sm text-gray-600"></th>
+                                    <th class="p-3 font-semibold text-sm text-gray-600">Vendedor Comum</th>
+                                    <th class="p-3 font-semibold text-sm text-green-700">✅ Especialista Alterdata</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b">
+                                    <td class="p-3 font-medium text-gray-500">Abordagem</td>
+                                    <td class="p-3 text-gray-700">Tenta convencer.</td>
+                                    <td class="p-3 text-gray-700 font-semibold">Procura entender.</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="p-3 font-medium text-gray-500">Foco</td>
+                                    <td class="p-3 text-gray-700">Fala sobre o produto.</td>
+                                    <td class="p-3 text-gray-700 font-semibold">Fala sobre o mercado.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-medium text-gray-500">Objetivo</td>
+                                    <td class="p-3 text-gray-700">O fechamento da venda.</td>
+                                    <td class="p-3 text-gray-700 font-semibold">O diagnóstico do problema.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="abordagem" class="main-content hidden fade-in">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="content-card p-6">
+                        <h3 class="text-xl font-bold mb-3">🎯 FASE 0: A PREPARAÇÃO (A Lição de Casa)</h3>
+                        <p class="text-gray-600 mb-4">Descobrir o nome do decisor antes de entrar na loja.</p>
+                        <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                            <li>**Identifique a empresa:** Use o Google Maps ou a fachada.</li>
+                            <li>**Busque o CNPJ:** Pesquise no Google: `"[Nome]" + "CNPJ"`.</li>
+                            <li>**Consulte o Sócio:** Encontre o "Quadro de Sócios".</li>
+                            <li>**Anote o Nome:** Identifique o "Sócio-Administrador".</li>
+                        </ol>
+                        <div class="mt-4 bg-yellow-50 border-l-4 border-yellow-400 text-yellow-800 p-3 rounded-r-lg">
+                            <p class="font-semibold">⭐ Dica de Ouro: Chegar perguntando pelo nome do dono te eleva de "vendedor" para "visita profissional".</p>
+                        </div>
+                    </div>
+                    <div class="content-card p-6">
+                        <h3 class="text-xl font-bold mb-3">🤝 FASE 1: A CONEXÃO (Os Primeiros 30 Segundos)</h3>
+                        <p class="text-gray-600 mb-4">Criar uma conexão humana e quebrar o gelo.</p>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Abordagem Direta:</h4>
+                                <blockquote class="text-gray-700 italic border-l-2 pl-3 mt-1">"Bom dia, tudo bem? O Sr. [Nome do Sócio], por favor?"</blockquote>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Apresentação e Quebra-Gelo:</h4>
+                                <blockquote class="text-gray-700 italic border-l-2 pl-3 mt-1">"Prazer, Sr. [Nome do Sócio], meu nome é [Seu Nome]. Eu estou visitando alguns [Citar o segmento] que são referência aqui na região. Mas, antes de dizer o motivo da minha visita, eu preciso dar os parabéns." <br>*(Pausa de impacto)*<br> "Eu visito muitos [Citar o segmento], e manter uma loja com essa variedade de produtos tão organizada assim, não é fácil. Parabéns pelo trabalho!"</blockquote>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="segmentos" class="main-content hidden fade-in">
+                <div class="lg:flex lg:gap-8">
+                    <aside class="lg:w-1/4 mb-6 lg:mb-0">
+                        <h3 class="text-xl font-bold mb-4">Selecione o Playbook</h3>
+                        <ul class="space-y-2">
+                            <li><button class="playbook-tab w-full text-left p-3 rounded-lg transition-colors duration-200 playbook-tab-active" data-playbook="papelaria">📜 Papelaria</button></li>
+                            <li><button class="playbook-tab w-full text-left p-3 rounded-lg transition-colors duration-200 playbook-tab-inactive" data-playbook="mercado">🛒 Mercado</button></li>
+                            <li><button class="playbook-tab w-full text-left p-3 rounded-lg transition-colors duration-200 playbook-tab-inactive" data-playbook="acougue">🥩 Açougue</button></li>
+                            <li><button class="playbook-tab w-full text-left p-3 rounded-lg transition-colors duration-200 playbook-tab-inactive" data-playbook="compras">📦 Gestão de Compras</button></li>
+                            <li><button class="playbook-tab w-full text-left p-3 rounded-lg transition-colors duration-200 playbook-tab-inactive" data-playbook="financeiro">💰 Gestão Financeira</button></li>
+                        </ul>
+                    </aside>
+                    <div class="lg:w-3/4">
+                        <div id="playbook-content-container">
+                            <div id="papelaria" class="playbook-content content-card p-6 md:p-8">
+                                <h4 class="text-2xl font-bold mb-4">Segmento: Papelaria</h4>
+                                <div class="space-y-4">
+                                    <div><p><strong class="text-blue-600">Gancho Estratégico:</strong> "Como especialista em gestão para **papelarias**, percebo que as que mais crescem são aquelas que criam **parcerias estratégicas com escolas** para a venda das listas de material."</p></div>
+                                    <div><p><strong class="text-blue-600">Pergunta de Diagnóstico:</strong> "...O sistema que o Sr. usa hoje já te oferece alguma ferramenta para **gerenciar essas parcerias**, ou esse controle ainda é feito de forma **manual**?"</p></div>
+                                    <div><p><strong class="text-blue-600">A Ponte para a Solução:</strong> "...A **Alterdata** desenvolveu uma ferramenta **pensada exatamente para profissionalizar essas parcerias**, transformando um processo manual em algo de segundos."</p></div>
+                                    <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded-r-lg"><p><strong class="text-green-800">CTA (Call to Action):</strong> "Para o Sr. ver como **eliminar a fila e transformar a correria em lucro**, qual seria o melhor dia para agendarmos uma demonstração de 15 minutos: **terça pela manhã ou quinta à tarde**?"</p></div>
+                                </div>
+                            </div>
+                            <div id="mercado" class="playbook-content hidden content-card p-6 md:p-8">
+                                <h4 class="text-2xl font-bold mb-4">Segmento: Mercado</h4>
+                                <div class="space-y-4">
+                                    <div><p><strong class="text-blue-600">Gancho Estratégico:</strong> "Como especialista em gestão para **mercados**, percebo que os que mais se destacam são os que criam **promoções atrativas, sem sacrificar a margem de lucro**."</p></div>
+                                    <div><p><strong class="text-blue-600">Pergunta de Diagnóstico:</strong> "...O sistema que o Sr. usa hoje te ajuda a **gerenciar promoções de forma inteligente**, garantindo que não haja prejuízo, ou o controle ainda é **manual**, na calculadora?"</p></div>
+                                    <div><p><strong class="text-blue-600">A Ponte para a Solução:</strong> "...Então o Sr. nunca ouviu falar do **Clube de Promoções**? A **Alterdata** tem uma parceria nativa que permite ao Sr. aplicar promoções **financiadas pelas próprias indústrias**, com reembolso garantido."</p></div>
+                                    <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded-r-lg"><p><strong class="text-green-800">CTA (Call to Action):</strong> "Para o Sr. ver como **trazer mais movimento com lucro garantido**, qual seria o melhor dia para agendarmos uma demonstração de 15 minutos: **terça pela manhã ou quinta à tarde**?"</p></div>
+                                </div>
+                            </div>
+                             <div id="acougue" class="playbook-content hidden content-card p-6 md:p-8">
+                                <h4 class="text-2xl font-bold mb-4">Segmento: Açougue</h4>
+                                <div class="space-y-4">
+                                    <div><p><strong class="text-blue-600">Gancho Estratégico:</strong> "Como especialista em gestão para **açougues**, percebo que a maior dificuldade é **controlar com precisão o que entra e o que vira produto para venda após a desossa**."</p></div>
+                                    <div><p><strong class="text-blue-600">Pergunta de Diagnóstico:</strong> "...O sistema que o Sr. usa hoje te ajuda a **controlar essa transformação da peça nos cortes**, ou o controle de rendimento ainda é **manual**, na ponta do lápis?"</p></div>
+                                    <div><p><strong class="text-blue-600">A Ponte para a Solução:</strong> "...A **Alterdata** desenvolveu um recurso de **'Controle de Desossa'** que lança a peça inteira e, conforme desossa, o sistema alimenta o estoque dos cortes automaticamente, contabilizando as perdas."</p></div>
+                                    <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded-r-lg"><p><strong class="text-green-800">CTA (Call to Action):</strong> "Para o Sr. ver como **eliminar as perdas e garantir um estoque preciso**, qual seria o melhor dia para agendarmos uma demonstração de 15 minutos: **terça pela manhã ou quinta à tarde**?"</p></div>
+                                </div>
+                            </div>
+                            <div id="compras" class="playbook-content hidden content-card p-6 md:p-8">
+                                <h4 class="text-2xl font-bold mb-4">Tema: Gestão de Compras</h4>
+                                <div class="space-y-4">
+                                    <div><p><strong class="text-blue-600">Gancho Estratégico:</strong> "...percebo que um dos maiores desafios é saber **o que, quando e quanto comprar** para não deixar o dinheiro parado no estoque."</p></div>
+                                    <div><p><strong class="text-blue-600">Pergunta de Diagnóstico:</strong> "...seu processo de compra é guiado por **sugestões automáticas do sistema**, ou ainda é feito no **'feeling'**?"</p></div>
+                                    <div><p><strong class="text-blue-600">A Ponte para a Solução:</strong> "...A **Alterdata** desenvolveu o **'Compra Fácil'**, que analisa suas vendas e te mostra o que precisa ser reposto e a quantidade ideal."</p></div>
+                                    <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded-r-lg"><p><strong class="text-green-800">CTA (Call to Action):</strong> "Para o Sr. ver como **otimizar seu capital de giro e fazer compras mais inteligentes**, qual seria o melhor dia...?"</p></div>
+                                </div>
+                            </div>
+                            <div id="financeiro" class="playbook-content hidden content-card p-6 md:p-8">
+                                <h4 class="text-2xl font-bold mb-4">Tema: Gestão Financeira</h4>
+                                <div class="space-y-4">
+                                    <div><p><strong class="text-blue-600">Gancho Estratégico:</strong> "...muitos empresários vendem bem, mas no fim do mês a pergunta é sempre a mesma: **'Para onde foi o dinheiro?'**."</p></div>
+                                    <div><p><strong class="text-blue-600">Pergunta de Diagnóstico:</strong> "...o Sr. já consegue ter uma **visão clara e em tempo real do seu fluxo de caixa**, ou depende de **fechamentos manuais** no fim do mês?"</p></div>
+                                    <div><p><strong class="text-blue-600">A Ponte para a Solução:</strong> "...A **Alterdata** desenvolveu um **painel financeiro** que te dá essa clareza na palma da mão, acompanhando a saúde do seu negócio diariamente."</p></div>
+                                    <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded-r-lg"><p><strong class="text-green-800">CTA (Call to Action):</strong> "Para o Sr. ver como **ter total clareza e controle sobre as finanças**, qual seria o melhor dia...?"</p></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="objecoes" class="main-content hidden fade-in">
+                 <div class="content-card p-6 md:p-8">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">Gerenciando Objeções Comuns</h2>
+                    <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg">
+                        <p class="font-bold text-red-800">A Objeção: "Não tenho tempo / Me manda por e-mail"</p>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="font-bold text-lg text-gray-800">Sua Resposta:</h3>
+                        <blockquote class="mt-2 text-gray-700 italic border-l-2 pl-4">
+                        "Compreendo perfeitamente, Sr. [Nome do Sócio]. Por e-mail fica muito genérico e seria só mais uma coisa na sua caixa de entrada. **O valor está em eu te mostrar em 15 minutos, na tela, como isso se aplicaria exatamente à sua realidade.** Qual dos dois dias da semana que vem é menos caótico para o Sr.?"
+                        </blockquote>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mainTabs = document.querySelectorAll('.main-tab');
+            const mainContents = document.querySelectorAll('.main-content');
+            const playbookTabs = document.querySelectorAll('.playbook-tab');
+            const playbookContents = document.querySelectorAll('.playbook-content');
+
+            function switchMainTab(tab) {
+                mainTabs.forEach(t => {
+                    t.classList.remove('tab-active');
+                    t.classList.add('tab-inactive');
+                });
+                tab.classList.add('tab-active');
+                tab.classList.remove('tab-inactive');
+
+                const targetId = tab.dataset.tab;
+                mainContents.forEach(content => {
+                    if (content.id === targetId) {
+                        content.classList.remove('hidden');
+                        content.classList.add('fade-in');
+                    } else {
+                        content.classList.add('hidden');
+                    }
+                });
+            }
+
+            function switchPlaybookTab(tab) {
+                playbookTabs.forEach(t => {
+                    t.classList.remove('playbook-tab-active');
+                    t.classList.add('playbook-tab-inactive');
+                });
+                tab.classList.add('playbook-tab-active');
+                tab.classList.remove('playbook-tab-inactive');
+
+                const targetId = tab.dataset.playbook;
+                playbookContents.forEach(content => {
+                    if (content.id === targetId) {
+                        content.classList.remove('hidden');
+                        content.classList.add('fade-in');
+                    } else {
+                        content.classList.add('hidden');
+                    }
+                });
+            }
+
+            mainTabs.forEach(tab => {
+                tab.addEventListener('click', () => switchMainTab(tab));
+            });
+
+            playbookTabs.forEach(tab => {
+                tab.addEventListener('click', () => switchPlaybookTab(tab));
+            });
+        });
+    </script>
+
+</body>
+</html>
